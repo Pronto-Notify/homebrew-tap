@@ -1,8 +1,8 @@
 cask "pronto" do
-  version "0.12.1"
-  sha256 "058b62d09cf28c5fae338d47a65f2b657545108789efae4c8ffd5462db85ebd4"
+  version "0.12.2"
+  sha256 "581fd4b9bde27b675c13f7c05051c514fe0f00b007156e7e1b0bcd70e3b71235"
 
-  url "https://github.com/pronto-notify/pronto-native/releases/download/v0.12.1/Pronto_0.12.1_universal.dmg"
+  url "https://github.com/pronto-notify/pronto-native/releases/download/v0.12.2/Pronto_0.12.2_universal.dmg"
   name "Pronto"
   desc "Menu bar app for monitoring GitHub pull requests"
   homepage "https://prontonotify.com/native"
@@ -13,10 +13,13 @@ cask "pronto" do
 
   app "Pronto.app"
 
-  postflight do
-    system_command "/bin/sh",
-                   args: ["-c", "/usr/bin/xattr -d com.apple.quarantine '#{appdir}/Pronto.app' 2>/dev/null || true"],
-                   sudo: false
+  # Strip quarantine so Gatekeeper doesn't block the (notarized) app after brew extracts it
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:          ["-d", "com.apple.quarantine", "Pronto.app"],
+        chdir:         :appdir,
+        must_succeed:  false,
+        print_stderr:  false
   end
 
   zap trash: [
