@@ -1,8 +1,8 @@
 cask "pronto" do
-  version "0.12.2"
-  sha256 "581fd4b9bde27b675c13f7c05051c514fe0f00b007156e7e1b0bcd70e3b71235"
+  version "0.13.0"
+  sha256 "d6b324bfe489d45599243b7d2d8f655afa23d30e496b25285c4ba4c30002cd64"
 
-  url "https://github.com/pronto-notify/pronto-native/releases/download/v0.12.2/Pronto_0.12.2_universal.dmg"
+  url "https://github.com/pronto-notify/pronto-native/releases/download/v0.13.0/Pronto_0.13.0_universal.dmg"
   name "Pronto"
   desc "Menu bar app for monitoring GitHub pull requests"
   homepage "https://prontonotify.com/native"
